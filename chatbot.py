@@ -87,7 +87,6 @@ class UniversityChatbot:
         if len(self.memory) > self.memory_limit:
             self.memory.pop(0)
 
-
 def evaluate_accuracy(bot):
     """Run sample queries and print accuracy percentage (Bonus: Accuracy Report)."""
     samples = [
