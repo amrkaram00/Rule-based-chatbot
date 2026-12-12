@@ -80,6 +80,12 @@ class UniversityChatbot:
                   if self.role and info["role"] not in ("all", self.role) else "")
         self._save_memory(user_input, best_intent)
         return f"{prefix}{info['response']} (Confidence: {best_conf}%)"
+         
+    def _save_memory(self, user_msg, intent):
+        """Keep only the last N conversation turns."""
+        self.memory.append({"user": user_msg, "intent": intent})
+        if len(self.memory) > self.memory_limit:
+            self.memory.pop(0)
 
   
 def evaluate_accuracy(bot):
