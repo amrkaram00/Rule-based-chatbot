@@ -30,7 +30,7 @@ INTENTS = {
     "career": {"role": "graduate", "keywords": ["job", "career", "cv", "resume", "fair", "alumni"], "response": "The Career Center offers CV reviews and hosts the Annual Job Fair."},
 
     # General (6)
-    "greeting": {"role": "all", "keywords": ["hello", "hi", "hey", "morning", "evening"], "response": "Hello! Welcome to the University Help Desk. How can I help?"},
+    "greeting": {"role": "all", "keywords": ["hello", "hi", "hey", "morning", "evening"], "response": "Hello! Welcome to the FUE Help Desk. How can I help?"},
     "goodbye": {"role": "all", "keywords": ["bye", "goodbye", "exit", "quit", "done"], "response": "Goodbye! Best of luck with your studies."},
     "thanks": {"role": "all", "keywords": ["thank", "thanks", "appreciate", "great"], "response": "You're welcome! Let me know if you need anything else."},
     "help": {"role": "all", "keywords": ["help", "topics", "options", "assist", "guide"], "response": "Ask me about Admissions, Registration, Exams, GPA, or Graduation."},
