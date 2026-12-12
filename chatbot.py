@@ -88,23 +88,26 @@ class UniversityChatbot:
             self.memory.pop(0)
 
   
-def evaluate_accuracy(bot):
+def evaluate_accuracy(bot=None):
     """Run sample queries and print accuracy percentage (Bonus: Accuracy Report)."""
     samples = [
         ("tuition fees", "new", "tuition"), ("documents to apply", "new", "documents"),
         ("register courses", "current", "registration"), ("drop a course", "current", "add_drop"),
         ("calculate gpa", "current", "gpa"), ("lost id card", "current", "lost_id"),
         ("graduation certificate", "graduate", "grad_cert"), ("official transcript", "graduate", "transcript"),
-        ("office location", "all", "office"), ("thank you", "all", "thanks")
+        ("office location", "all", "office"), ("thank you", "all", "thanks"),
     ]
+    test_bot = UniversityChatbot()
     correct = 0
     for q, r, expected in samples:
         if r != "all":
-            bot.set_role(r)
-        bot.get_response(q)
-        if bot.memory[-1]["intent"] == expected:
+            test_bot.set_role(r)
+        test_bot.get_response(q)
+        if test_bot.memory[-1]["intent"] == expected:
             correct += 1
-    acc = (correct / len(samples)) * 100
+        else:
+            print(f"  MISS: '{q}' -> {test_bot.memory[-1]['intent']} (expected {expected})")
+    acc = correct / len(samples) * 100
     print(f"Accuracy Report: {correct}/{len(samples)} ({acc:.1f}%)")
     return acc
 
@@ -112,32 +115,30 @@ def evaluate_accuracy(bot):
 def main():
     """Run interactive CLI loop."""
     bot = UniversityChatbot()
-    print("Welcome to the FUE University !")
-    roles={"1":"new","2":"current","3":"graduate"}
-    while True:
-      choice = input("Select status [1] New  [2] Current  [3] Graduate: ").strip()
-      try:
-            print(bot.set_role(roles.get(choice, choice)))
-            break
-      except ValueError as e:
-            print(e)
+    print("Welcome to the FUE University!")
+    roles = {"1": "new", "2": "current", "3": "graduate"}
+    try:
+        while True:
+            choice = input("Select status [1] New [2] Current [3] Graduate: ").strip()
+            try:
+                print(bot.set_role(roles.get(choice, choice)))
+                break
+            except ValueError as e:
+                print(e)
 
-
-    print("Commands: 'history', 'role <new/current/graduate>', 'eval', 'exit'\n")
-
-
-    while True:
-        try:
+        print("Commands: 'history', 'role <new/current/graduate>', 'eval', 'exit'\n")
+        while True:
             msg = input("You: ")
-            if msg.strip().lower() in {"exit", "quit"}:
+            low = msg.strip().lower()
+            if low in {"exit", "quit", "bye", "goodbye"}:
                 print("Bot:", bot.get_response("bye"))
                 break
-            if msg.strip().lower() == "eval":
-                evaluate_accuracy(bot)
+            if low == "eval":
+                evaluate_accuracy()
                 continue
             print("Bot:", bot.get_response(msg), "\n")
-        except Exception as exc:
-            print("Error:", exc)
+    except (KeyboardInterrupt, EOFError):
+        print("\nBot: Goodbye!")
 
 
 if __name__ == "__main__":
