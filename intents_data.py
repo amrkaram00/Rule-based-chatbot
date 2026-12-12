@@ -34,7 +34,7 @@ INTENTS = {
     "goodbye": {"role": "all", "keywords": ["bye", "goodbye", "exit", "quit", "done"], "response": "Goodbye! Best of luck with your studies."},
     "thanks": {"role": "all", "keywords": ["thank", "thanks", "appreciate", "great"], "response": "You're welcome! Let me know if you need anything else."},
     "help": {"role": "all", "keywords": ["help", "topics", "options", "assist", "guide"], "response": "Ask me about Admissions, Registration, Exams, GPA, or Graduation."},
-    "office": {"role": "all", "keywords": ["office", "hours", "where", "location", "contact"], "response": "Student Affairs is in Building A, Ground Floor (Sun-Thu, 9 AM - 3 PM)."},
+    "office": {"role": "all", "keywords": ["office", "time", "where", "location", "contact"], "response": "Student Affairs is in Building A, Ground Floor (Sun-Thu, 9 AM - 3 PM)."},
     "switch_role": {"role": "all", "keywords": ["switch", "role", "status", "profile"], "response": "Type 'role new', 'role current', or 'role graduate' to switch status."}
 }
 
